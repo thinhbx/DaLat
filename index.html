@@ -192,53 +192,56 @@ var KIND = {
 var DAYCOLOR = {1:'var(--d1)', 2:'var(--d2)', 3:'var(--d3)'};
 
 var DAYS = [
- {id:1, label:'Ngày 1', date:'Thứ Bảy 28/11', title:'Đến nơi, lẩu gà lá é, dạo hồ và chợ đêm',
+ {id:1, label:'Ngày 1', date:'Thứ Bảy 28/11', title:'Chuẩn bị tại Hà Nội, bay vào Đà Lạt, lẩu gà lá é và chợ đêm',
   tips:[
    'Sân bay Liên Khương cách trung tâm khoảng 30 km, đi Grab hoặc taxi mất khoảng 45 phút.',
-   'Quán lẩu nằm gần chợ đêm, ăn xong đi bộ sang được.'
+   'Quán lẩu nằm gần Hồ Xuân Hương và khu Hòa Bình, ăn xong đi bộ dạo hồ và ghé chợ đêm rất tiện.'
   ],
   items:[
-   {t:'17:00', k:'move', name:'Hạ cánh Liên Khương, về trung tâm', note:'Bay lúc 14:55, hạ cánh khoảng 17:00. Về trung tâm khoảng 45 phút, nhận phòng khoảng 18:30.'},
-   {t:'19:00', k:'eat', name:'Lẩu gà lá é Tao Ngộ (70A Ba Tháng Hai)', lat:11.9315466, lng:108.4452076, pid:'ChIJxxV4-ZsTcTER6RgxvaEC-Ts', r:5.0, c:'329', h:'8:00 đến 02:00', note:'Nồi cho 2 người khoảng 250k. Review khen nước dùng ngon, gà nhiều. Nên gọi riêng nồi lẩu là đủ.'},
-   {t:'20:15', k:'see', name:'Hồ Xuân Hương', lat:11.9407361, lng:108.4415404, pid:'ChIJL9Ajjd8ScTERNAPClxAZWEY', r:4.7, c:'416', h:'', note:'Dạo nhẹ khoảng 30 phút, đi bộ về phía chợ.'},
-   {t:'20:45', k:'see', name:'Chợ đêm Đà Lạt', lat:11.9414015, lng:108.4372912, pid:'ChIJw-dBTv8TcTERPCSnIa35zyE', r:4.2, c:'19,4k', h:'17:30 đến 24:00', note:'Bánh tráng nướng, sữa đậu nành nóng, dâu tây.'}
+   {t:'07:00', k:'eat', name:'Ăn sáng bún cá (Hà Nội)', note:'Ăn sáng nhẹ nhàng trước khi kiểm tra hành lý.'},
+   {t:'08:00', k:'rest', name:'Kiểm tra đồ đạc, vé máy bay, giấy tờ', note:'Rà soát căn cước/VNeID, áo ấm chắn gió, sạc dự phòng trước khi đi.'},
+   {t:'11:00', k:'eat', name:'Ăn trưa nhà hàng Khiên Tám (Hà Nội)', note:'Ăn trưa sớm để kịp giờ di chuyển ra sân bay Nội Bài.'},
+   {t:'12:00', k:'move', name:'Di chuyển ra sân bay Nội Bài', note:'Làm thủ tục cho chuyến bay 14:55 đi Liên Khương.'},
+   {t:'17:00', k:'move', name:'Hạ cánh sân bay Liên Khương', note:'Lấy hành lý và bắt xe về trung tâm Đà Lạt (khoảng 45 phút).'},
+   {t:'18:00', k:'rest', name:'Về phòng homestay nhận phòng, cất đồ', note:'Nghỉ ngơi, thay áo ấm chuẩn bị đi ăn tối.'},
+   {t:'19:00', k:'eat', name:'Lẩu gà lá é Tao Ngộ (70A Ba Tháng Hai)', lat:11.9315466, lng:108.4452076, pid:'ChIJxxV4-ZsTcTER6RgxvaEC-Ts', r:5.0, c:'335', h:'8:00 đến 02:00', note:'Nồi cho 2 người khoảng 250k. Nước dùng đậm đà, gà nhiều.'},
+   {t:'21:00', k:'see', name:'Dạo Hồ Xuân Hương & Chợ đêm Đà Lạt (Khu Hòa Bình)', lat:11.9407361, lng:108.4415404, pid:'ChIJL9Ajjd8ScTERNAPClxAZWEY', r:4.7, c:'416', h:'17:30 đến 24:00', note:'Đi dạo quanh hồ rồi sang khu Hòa Bình / chợ đêm ăn vặt bánh tráng nướng, sữa đậu nành nóng.'}
   ]},
- {id:2, label:'Ngày 2', date:'Chủ Nhật 29/11', title:'Săn mây Đa Phú, bún bò, tham quan các điểm gần',
+ {id:2, label:'Ngày 2', date:'Chủ Nhật 29/11', title:'Săn mây Đa Phú, Dinh III, Chùa Linh Phước, Datanla & Hồ Tuyền Lâm',
   tips:[
-   'Gọi xe từ tối hôm trước vì 4:45 sáng Grab có thể khó bắt. Trên Google Maps chọn đúng ghim “Da Phu hill”.',
-   'Từ chỗ đỗ xe phải leo bộ khoảng 10 phút trên đường đất dốc và trơn. Đừng chạy xe máy lên đỉnh.',
-   'Sau bữa bún bò, các điểm buổi sáng chỉ cách nhau vài phút xe.'
+   'Đặt xe từ tối hôm trước vì 4:45 sáng rất khó gọi Grab. Trên Google Maps chọn đúng ghim “Đồi Đa Phú”.',
+   'Buổi sáng đi hướng Trại Mát (Cheo Veooo, Chùa Linh Phước), buổi chiều gom cụm phía Nam đèo Prenn (Datanla, Thiền viện Trúc Lâm, Hồ Tuyền Lâm) rất thuận đường.',
+   'Khu du lịch Datanla đóng cửa bán vé lúc 16:30 và Thiền viện Trúc Lâm đóng lúc 17:00, nên xuất phát buổi chiều đúng 13:30 để kịp giờ.'
   ],
   items:[
-   {t:'04:45', k:'move', name:'Xuất phát đi Đồi Đa Phú', note:'Mặc áo ấm chắn gió. Đi từ trung tâm khoảng 15 phút theo review.'},
-   {t:'05:15', k:'see', name:'Đồi Đa Phú (săn mây)', lat:11.9820625, lng:108.4038125, pid:'ChIJTTfzNtltcTERonlU_OdpOyc', r:4.5, c:'940', h:'Mở 24 giờ, miễn phí', note:'Review nói đến lúc 5:15 là kịp bình minh khoảng 5:30. Nên có mặt trước 6:30 để còn thấy mây.'},
-   {t:'07:30', k:'eat', name:'Bún bò Huế Nhà Min', lat:11.9458373, lng:108.4663566, pid:'ChIJ9UG3KcMTcTER8YZUZDUsIhM', r:5.0, c:'171', h:'6:30 đến 20:00', note:'Hẻm 30 Hùng Vương, quán trong hẻm nhỏ hơi khuất đường chính. Nước dùng đậm, phần ăn nhiều.'},
-   {t:'08:30', k:'see', name:'Dinh Bảo Đại 1', lat:11.9443357, lng:108.4697101, pid:'ChIJES1bgwETcTERmuKW99fNdIc', r:4.3, c:'6,4k', h:'7:00 đến 17:30', note:'Khoảng 1 giờ. Theo review, vé chỉ vào cổng khoảng 50k, gói kèm hoạt động khoảng 150k.'},
-   {t:'09:45', k:'cafe', name:'New Light Coffee', lat:11.9409927, lng:108.4642694, pid:'ChIJ-WkCxyMTcTER2OdNh4GNxZw', r:4.7, c:'2,1k', h:'6:30 đến 22:00', note:'Quán 4 tầng nhiều cây xanh. Đi nhóm nên đặt chỗ.'},
-   {t:'11:00', k:'see', name:'Chùa Linh Phước', lat:11.9446332, lng:108.4993224, pid:'ChIJ24TIxRsTcTERG9_-OgIyiSA', r:4.6, c:'11,1k', h:'Miễn phí', note:'Kiến trúc khảm sành sứ rất đặc biệt, khoảng 1 giờ. Cách New Light khoảng 10 phút xe.'},
-   {t:'12:30', k:'eat', name:'Cơm niêu Ba Mẹ Con', lat:11.9404097, lng:108.463241, pid:'ChIJXVXMtlYTcTERu65VBkM7rgM', r:4.7, c:'6,2k', h:'10:30 đến 20:30', note:'View thung lũng rất đẹp, vị món ở mức ổn. Nên đặt chỗ.'},
-   {t:'13:45', k:'rest', name:'Về khách sạn nghỉ bù', note:'Dậy sớm nên ngủ trưa một chút cho đỡ mệt.'},
-   {t:'15:30', k:'see', name:'Ga Đà Lạt', lat:11.9416829, lng:108.4544184, pid:'ChIJg63CWVQScTER-2-TYuyq4PY', r:4.2, c:'4,8k', h:'Mở 24 giờ', note:'Vé vào khoảng 50k, 30 đến 45 phút là đủ. Chỉ cần ghé xem, không cần đi tàu.'},
-   {t:'16:15', k:'cafe', name:'Cà phê Tôi Đến', lat:11.9378776, lng:108.4513065, pid:'ChIJDfFGxicTcTER-6ocP25lAmk', r:4.6, c:'3,5k', h:'7:30 đến 21:00', note:'Quán nhỏ yên tĩnh trong hẻm. Thử cà phê tỏi hoặc egg cream và croissant.'},
-   {t:'17:15', k:'see', name:'Nhà thờ Con Gà', lat:11.9360895, lng:108.4377113, pid:'ChIJO2W6kDETcTERSsw0agDhJzg', r:4.6, c:'8,2k', h:'Chủ Nhật mở cả ngày', note:'Ngắm bên ngoài lúc hoàng hôn.'},
-   {t:'18:15', k:'eat', name:'Nậm Nướng Đà Lạt', lat:11.9425409, lng:108.430686, pid:'ChIJpapvkqITcTERgzJl1ag6W4U', r:4.9, c:'12k', h:'16:00 đến 23:00', note:'BBQ rất đông, nên đặt bàn hoặc đến sớm.'}
+   {t:'04:45', k:'move', name:'Xuất phát đi Đồi Đa Phú', note:'Mặc áo ấm chắn gió. Đi từ trung tâm khoảng 15–20 phút.'},
+   {t:'05:15', k:'see', name:'Đồi Đa Phú (săn mây)', lat:11.9820625, lng:108.4038125, pid:'ChIJTTfzNtltcTERonlU_OdpOyc', r:4.5, c:'947', h:'Mở 24 giờ, miễn phí', note:'Leo bộ khoảng 10 phút từ bãi xe. Đến trước 5:30 để đón bình minh và biển mây.'},
+   {t:'07:30', k:'eat', name:'Về khách sạn & ăn sáng Bún bò Huế Nhà Min', lat:11.9458373, lng:108.4663566, pid:'ChIJ9UG3KcMTcTER8YZUZDUsIhM', r:5.0, c:'172', h:'6:30 đến 20:00', note:'Hẻm 30 Hùng Vương. Nước dùng đậm vị, tô đầy đặn.'},
+   {t:'08:15', k:'see', name:'Dinh III Bảo Đại', lat:11.9301641, lng:108.4296421, pid:'ChIJD6_GOjUTcTERT0qgP1esodo', r:4.2, c:'9,8k', h:'7:00 đến 17:30', note:'Số 1 Triệu Việt Vương. Biệt điện mùa hè của vua Bảo Đại với khuôn viên rừng thông rộng.'},
+   {t:'09:30', k:'cafe', name:'Tiệm cà phê Cheo veooo', lat:11.9452081, lng:108.4777586, pid:'ChIJ-xejkDsTcTERpFMfI6ZLr5A', r:4.6, c:'2,1k', h:'7:30 đến 19:30', note:'116 Hùng Vương (hướng đi Trại Mát). Quán gỗ mộc mạc nhìn xuống thung lũng.'},
+   {t:'10:15', k:'see', name:'Chùa Linh Phước (Chùa Ve Chai)', lat:11.9446332, lng:108.4993224, pid:'ChIJ24TIxRsTcTERG9_-OgIyiSA', r:4.6, c:'11,1k', h:'Miễn phí', note:'120 Tự Phước, Trại Mát. Kiến trúc khảm sành sứ độc đáo, cách Cheo veooo khoảng 10 phút xe.'},
+   {t:'11:30', k:'eat', name:'Bánh Căn Cô Thương', lat:11.9371195, lng:108.4526942, pid:'ChIJtdERIbMTcTERJMhG0fZkT34', r:4.4, c:'597', h:'6:00 đến 17:00', note:'2A Hoàng Hoa Thám (trên đường từ Trại Mát về trung tâm). Bánh giòn, xíu mại ngon.'},
+   {t:'12:30', k:'rest', name:'Về khách sạn nghỉ ngơi', note:'Nghỉ trưa hồi sức sau buổi sáng dậy sớm săn mây.'},
+   {t:'13:30', k:'see', name:'Khu du lịch Thác Datanla', lat:11.9034324, lng:108.4496999, pid:'ChIJQTO5pKEUcTERZcAVKbeOzvg', r:4.4, c:'25,7k', h:'7:30 đến 16:30', note:'Đèo Prenn. Trải nghiệm máng trượt xuyên rừng xuống thác (khoảng 250k khứ hồi).'},
+   {t:'15:30', k:'see', name:'Thiền viện Trúc Lâm Đà Lạt', lat:11.9036292, lng:108.4357112, pid:'ChIJkXq2pDgVcTERV-WGDk9NtRQ', r:4.6, c:'4k', h:'7:00 đến 17:00, miễn phí', note:'Ngay sát Datanla và Hồ Tuyền Lâm. Mặc trang phục lịch sự, kín đáo.'},
+   {t:'16:30', k:'see', name:'Hồ Tuyền Lâm', lat:11.8962655, lng:108.4267119, pid:'ChIJm1asQ0xrcTER3KoyuLidX4E', r:4.6, c:'2,4k', h:'Mở cả ngày', note:'Dạo bờ hồ, chụp ảnh hoàng hôn bên rừng thông.'},
+   {t:'18:00', k:'eat', name:'Quán ăn Mận', lat:11.9383649, lng:108.4426152, pid:'ChIJvf4IFjcTcTERZEDtKTStqZM', r:4.9, c:'355', h:'9:00 đến 22:00', note:'19 Lê Văn Tám. Quán ấm cúng ngay trung tâm, đồ ăn Việt chỉn chu, đánh giá cao.'},
+   {t:'19:30', k:'cafe', name:'Vì Yêu Mà Đến Coffee', lat:11.9467067, lng:108.4856746, pid:'ChIJl9crLHwTcTERCWspWXKsmkk', r:4.3, c:'968', h:'Mở 24 giờ', note:'678 Hùng Vương. Ngắm ánh đèn nhà lồng Đà Lạt ban đêm.'}
   ]},
- {id:3, label:'Ngày 3', date:'Thứ Hai 30/11', title:'Crazy House, cáp treo, Trúc Lâm, rồi ra sân bay',
+ {id:3, label:'Ngày 3', date:'Thứ Hai 30/11', title:'Mì An Gia, Puppy Farm, cơm Hồi Nớ / Hồi Đó & Đồi chè Cầu Đất',
   tips:[
-   'Trả phòng xong thì gửi hành lý ở khách sạn.',
-   'Cáp treo thứ Hai mở 7:30 đến 11:45 và 13:00 đến 16:45, nên đến trước 11:00.',
-   'Xuất phát ra sân bay lúc 18:45 (khoảng 45 phút), chuyến bay 22:00.'
+   'Trả phòng khách sạn buổi sáng (hoặc gửi hành lý tại lễ tân trước khi đi tour).',
+   'Lưu ý giờ đóng cửa: Tiệm cơm Hồi Nớ / Hồi Đó chỉ bán đến 16:00; Đồi chè Cầu Đất đóng lúc 18:00 và Ríu Rít cà phê bên suối đóng lúc 17:00 — chiều nên ghé Ríu Rít trước hoặc sắp xếp rời Cầu Đất trước 17:30.',
+   'Chuyến bay về lúc 22:00, cần có mặt tại sân bay Liên Khương khoảng 20:00 (rời trung tâm muộn nhất 19:00).'
   ],
   items:[
-   {t:'07:00', k:'eat', name:'Bánh ướt lòng gà Hà Phương', lat:11.9415442, lng:108.4261847, pid:'ChIJZdbIhsNtcTERX_jhYH-7xYM', r:4.7, c:'857', h:'6:00 đến 17:00', note:'Gọi phần đặc biệt, hoặc cháo gà nếu ngại nội tạng.'},
-   {t:'08:30', k:'see', name:'Crazy House (Hằng Nga)', lat:11.9346681, lng:108.430808, pid:'ChIJpTjuGjMTcTERhjx317psdj8', r:4.3, c:'16,6k', h:'8:30 đến 18:30', note:'Vé khoảng 80k. Vào đúng giờ mở cửa cho vắng.'},
-   {t:'10:00', k:'see', name:'Cáp treo Đà Lạt (Đồi Robin)', lat:11.9232151, lng:108.4437784, pid:'ChIJE8cuCEcTcTERB0WLwyEghrw', r:4.4, c:'5,5k', h:'Thứ Hai 7:30 đến 11:45, 13:00 đến 16:45', note:'Vé khứ hồi khoảng 150k, chuyến đi 10 đến 15 phút.'},
-   {t:'10:30', k:'see', name:'Thiền viện Trúc Lâm', lat:11.9036292, lng:108.4357112, pid:'ChIJkXq2pDgVcTERV-WGDk9NtRQ', r:4.6, c:'4k', h:'7:00 đến 17:00, miễn phí', note:'Mặc kín đáo, giữ yên tĩnh.'},
-   {t:'12:00', k:'cafe', name:'Abidera House (cũ: The Seen House)', lat:11.9008538, lng:108.4342016, pid:'ChIJq5H9k1AVcTERKCItON2Hn5A', r:4.6, c:'341', h:'7:30 đến 19:00', note:'Quán ven hồ Tuyền Lâm, có brunch. Trên Google Maps vẫn hiện tên cũ The Seen House.'},
-   {t:'14:00', k:'see', name:'Thác Datanla (tùy chọn)', lat:11.9034324, lng:108.4496999, pid:'ChIJQTO5pKEUcTERZcAVKbeOzvg', r:4.4, c:'25,6k', h:'7:30 đến 16:30', note:'Máng trượt Alpine Coaster khoảng 250k, đã gồm vé vào. Có thể bỏ nếu muốn nghỉ.'},
-   {t:'16:15', k:'see', name:'Chợ Đà Lạt', lat:11.9424291, lng:108.4369584, pid:'ChIJlfjJxmQTcTERaEHxidE0zuM', r:4.4, c:'226', h:'', note:'Mua mứt, atiso, trà, dâu tây làm quà.'},
-   {t:'17:15', k:'eat', name:'Tiệm ăn Đà Lạt Phố', lat:11.9442842, lng:108.4348971, pid:'ChIJMzXtGY4TcTERzanixs08VxE', r:4.7, c:'1,8k', h:'9:30 đến 20:45', note:'Chỉ nhận tiền mặt. Ăn tối sớm.'},
-   {t:'18:45', k:'move', name:'Lấy hành lý, ra sân bay Liên Khương', note:'Đến sân bay khoảng 19:30, bay lúc 22:00.'}
+   {t:'07:30', k:'eat', name:'Tiệm mì An Gia', lat:11.9477512, lng:108.4272546, pid:'ChIJsYeZXyMTcTERv7WAUp2Au6U', r:4.5, c:'254', h:'6:00 đến 21:00', note:'46A Trần Nhật Duật. Mì hoành thánh, sủi cảo nóng hổi cho bữa sáng.'},
+   {t:'08:45', k:'see', name:'Nông Trại Cún Puppy Farm', lat:11.9765913, lng:108.3955848, pid:'ChIJ0_q8BhJtcTERbdJWwhlkJPU', r:4.6, c:'22k', h:'7:30 đến 17:30', note:'Cam Ly, Măng Lin. Chơi với các bé cún, tham quan vườn hoa, vườn dâu và trượt phao khô.'},
+   {t:'11:30', k:'eat', name:'Ăn trưa Tiệm Cơm Hồi Nớ (hoặc Hồi Đó)', lat:11.9437025, lng:108.4508952, pid:'ChIJF_SMu-ETcTERSqtKHhUsXow', r:4.5, c:'2,7k', h:'9:30 đến 16:00', note:'Hồi Nớ ở 4 Trần Hưng Đạo (tiện đường đi Cầu Đất buổi chiều) hoặc Hồi Đó ở 5 Lý Nam Đế. Cơm nhà mâm gỗ chuẩn vị.'},
+   {t:'13:00', k:'rest', name:'Nghỉ trưa', note:'Nghỉ ngơi thư giãn khoảng 1–1,5 tiếng trước khi đi cung đường Cầu Đất.'},
+   {t:'14:30', k:'see', name:'Đồi Chè Cầu Đất', lat:11.8832959, lng:108.5621353, pid:'ChIJw3brp90WcTERTv8rLO16P2U', r:4.4, c:'2,5k', h:'6:00 đến 18:00', note:'Xuân Trường (cách trung tâm ~23 km, đi mất 35–40 phút). Check-in đồi chè xanh mướt và điện gió.'},
+   {t:'16:30', k:'cafe', name:'Ríu Rít cà phê bên suối', lat:11.9114574, lng:108.4557798, pid:'ChIJbRI7hgMTcTERsVWzyhrkqUo', r:4.7, c:'254', h:'7:00 đến 17:00', note:'Sở Lăng, đèo Mimosa (nằm trên đường từ Cầu Đất về lại trung tâm / hướng ra sân bay). Quán đóng lúc 17:00 nên căn giờ rời Cầu Đất sớm.'},
+   {t:'18:00', k:'eat', name:'Ăn tối nhẹ, lấy hành lý & ra sân bay Liên Khương', note:'Lấy hành lý tại khách sạn và di chuyển ra sân bay Liên Khương cho chuyến bay 22:00 về Hà Nội.'}
   ]}
 ];
 var TABS = [
