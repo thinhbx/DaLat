@@ -55,10 +55,44 @@ a{color:inherit}
 h1{margin:0; font-weight:800; font-size:clamp(30px,6.4vw,50px); line-height:1.05; letter-spacing:-.025em}
 .flight{margin:10px 0 0; max-width:60ch; color:var(--muted); font-size:15px}
 
+/* ---------- gallery strip ---------- */
+.gallery{
+  margin:14px 0 6px; background:var(--panel); border:1px solid var(--line);
+  border-radius:12px; padding:12px 14px 14px;
+}
+.gallery-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  flex-wrap:wrap; margin-bottom:10px;
+}
+.gallery-head b{font-size:14px; font-weight:700; color:var(--text)}
+.gallery-head span{font-size:12.5px; color:var(--muted)}
+.gallery-ctrl{display:flex; gap:6px}
+.gallery-ctrl button{
+  width:32px; height:32px; border-radius:8px; border:1px solid var(--line);
+  background:var(--panel2); color:var(--text); font:700 15px "Be Vietnam Pro",system-ui,sans-serif;
+  cursor:pointer; display:grid; place-items:center;
+}
+.slides{
+  display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding-bottom:4px; scrollbar-width:thin;
+}
+.slide{
+  flex:0 0 240px; scroll-snap-align:start; background:var(--panel2);
+  border:1px solid var(--line); border-radius:10px; overflow:hidden;
+  display:flex; flex-direction:column; cursor:pointer; text-align:left;
+}
+@media (min-width:640px){ .slide{flex:0 0 212px} }
+.slide img{
+  width:100%; height:132px; object-fit:cover; display:block; background:var(--map);
+}
+.slide-cap{padding:8px 10px 10px}
+.slide-cap b{display:block; font-size:13.5px; font-weight:700; line-height:1.3; color:var(--text)}
+.slide-cap small{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+
 nav.tabs{
   position:sticky; top:env(safe-area-inset-top,0px); z-index:25;
   display:flex; gap:4px; overflow-x:auto; background:var(--bg);
-  border-bottom:1px solid var(--line); margin:0 -16px; padding:0 16px;
+  border-bottom:1px solid var(--line); margin:10px -16px 0; padding:0 16px;
   scrollbar-width:none;
 }
 nav.tabs::-webkit-scrollbar{display:none}
@@ -151,6 +185,21 @@ footer{margin-top:28px; color:var(--muted); font-size:13px; max-width:70ch}
     <h1>Đà Lạt, 28 đến 30/11</h1>
     <p class="flight">Bay HN lúc 14:55 ngày 28/11 và bay về lúc 22:00 ngày 30/11. Đêm và sáng sớm lạnh, nhớ mang áo chắn gió.</p>
   </header>
+
+  <section class="gallery" aria-label="Slide ảnh các địa điểm sẽ đến">
+    <div class="gallery-head">
+      <div>
+        <b>Slide ảnh địa điểm nổi bật</b>
+        <span> — Chạm vào từng ảnh để định vị trên bản đồ</span>
+      </div>
+      <div class="gallery-ctrl">
+        <button type="button" id="gprev" aria-label="Slide trước">‹</button>
+        <button type="button" id="gnext" aria-label="Slide tiếp theo">›</button>
+      </div>
+    </div>
+    <div class="slides" id="slides"></div>
+  </section>
+
   <nav class="tabs" id="tabs" aria-label="Chọn ngày"></nav>
   <main class="layout">
     <section class="mappanel" id="mappanel" aria-label="Bản đồ lộ trình">
@@ -190,6 +239,39 @@ var KIND = {
   rest:{color:'var(--move)', label:'Nghỉ'}
 };
 var DAYCOLOR = {1:'var(--d1)', 2:'var(--d2)', 3:'var(--d3)'};
+
+var SLIDES = [
+  {
+    id:'2-1',
+    title:'Đồi Đa Phú',
+    sub:'Ngày 2 · 05:15 săn mây',
+    img:'https://zoomtravel.vn/upload/images/doi-da-phu-7-min.jpg'
+  },
+  {
+    id:'2-5',
+    title:'Chùa Linh Phước',
+    sub:'Ngày 2 · 10:15 kiến trúc sành sứ',
+    img:'https://cdn3.ivivu.com/2022/10/ch%C3%B9a-linh-ph%C6%B0%E1%BB%9Bc-ivivu-1.jpg'
+  },
+  {
+    id:'2-8',
+    title:'Khu du lịch Datanla',
+    sub:'Ngày 2 · 13:30 thác & máng trượt',
+    img:'https://happydaytravel.com/wp-content/uploads/2019/03/image5-compressed.jpg'
+  },
+  {
+    id:'2-9',
+    title:'Thiền viện Trúc Lâm & Tuyền Lâm',
+    sub:'Ngày 2 · 15:30 – 16:30',
+    img:'https://img.cnt.traveloka.com/tvlk/blog/2023/06/thien-vien-truc-lam-da-lat-4.jpg'
+  },
+  {
+    id:'3-4',
+    title:'Đồi Chè Cầu Đất',
+    sub:'Ngày 3 · 14:30 đồi chè xanh',
+    img:'https://urbanb.vn/assets/abouts/Du%20l%E1%BB%8Bch%20-%20%C4%90i%E1%BB%83m%20%C4%91%E1%BA%BFn/doi_che_cau_dat_o_da_lat_2_1_.png'
+  }
+];
 
 var DAYS = [
  {id:1, label:'Ngày 1', date:'Thứ Bảy 28/11', title:'Chuẩn bị tại Hà Nội, bay vào Đà Lạt, lẩu gà lá é và chợ đêm',
@@ -283,7 +365,6 @@ function fmtKm(km){
 }
 function rating(it){ return it.r != null ? it.r.toFixed(1).replace('.', ',') + ' sao, ' + it.c + ' đánh giá' : ''; }
 
-var enc = encodeURIComponent;
 function urlPlace(i){ return 'https://www.google.com/maps/search/?api=1&query=' + i.lat + '%2C' + i.lng + '&query_place_id=' + i.pid; }
 function urlNav(i){ return 'https://www.google.com/maps/dir/?api=1&destination=' + i.lat + '%2C' + i.lng + '&destination_place_id=' + i.pid + '&travelmode=driving'; }
 function urlDay(d){
@@ -296,6 +377,37 @@ function urlDay(d){
          '&waypoint_place_ids=' + mid.map(function(m){ return m.pid; }).join('%7C');
   }
   return u;
+}
+
+/* ---------- gallery ---------- */
+function renderGallery(){
+  var box = $('#slides');
+  box.innerHTML = SLIDES.map(function(s){
+    return '<button type="button" class="slide" data-target="' + esc(s.id) + '">' +
+      '<img src="' + esc(s.img) + '" alt="' + esc(s.title) + '" loading="lazy">' +
+      '<span class="slide-cap"><b>' + esc(s.title) + '</b><small>' + esc(s.sub) + '</small></span></button>';
+  }).join('');
+  box.addEventListener('click', function(e){
+    var btn = e.target.closest('.slide[data-target]');
+    if(!btn) return;
+    var targetId = btn.getAttribute('data-target');
+    var it = BYID[targetId];
+    if(!it) return;
+    var wantTab = TABS.filter(function(t){ return t.d === it.day; })[0];
+    if(wantTab && tab !== wantTab){
+      tab = wantTab;
+      location.hash = '#' + wantTab.h;
+      renderTabs(); renderLegend(); renderList();
+    }
+    select(targetId, {row:true});
+    $('#mappanel').scrollIntoView({behavior:smooth, block:'nearest'});
+  });
+  $('#gprev').addEventListener('click', function(){
+    box.scrollBy({left:-240, behavior:smooth});
+  });
+  $('#gnext').addEventListener('click', function(){
+    box.scrollBy({left:240, behavior:smooth});
+  });
 }
 
 /* ---------- state ---------- */
@@ -366,7 +478,7 @@ function drawMap(){
   pts.forEach(function(it){
     var q = P.to(it);
     var g = el('g', {'data-id':it.id, style:'cursor:pointer', opacity: done[it.id] ? .4 : 1}, mg);
-    var hit = el('circle', {r:19, fill:'transparent'}, g);
+    el('circle', {r:19, fill:'transparent'}, g);
     var c = el('circle', {r:13, 'stroke-width':3}, g); c.style.fill = colorFor(it); c.style.stroke = 'var(--panel)';
     if(sel === it.id){ var ring = el('circle', {r:20, fill:'none', 'stroke-width':2.5}, g); ring.style.stroke = 'var(--text)'; }
     var tx = el('text', {x:0, y:4.4, 'text-anchor':'middle', 'font-size':12.5, 'font-weight':700, 'pointer-events':'none'}, g);
@@ -572,6 +684,7 @@ function route(){
   renderTabs(); renderLegend(); renderList(); drawMap(); renderInfo();
 }
 window.addEventListener('hashchange', route);
+renderGallery();
 route();
 })();
 </script>
